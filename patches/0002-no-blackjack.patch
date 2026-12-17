@@ -1,0 +1,22 @@
+diff --git a/chipper/intent-data/en-US.json b/chipper/intent-data/en-US.json
+index 6e34eb4..6ea8cf0 100755
+--- a/chipper/intent-data/en-US.json
++++ b/chipper/intent-data/en-US.json
+@@ -116,7 +116,7 @@
+ 	},
+ 		{	
+ 		"name": "intent_play_blackjack", 
+-		"keyphrases" : ["black", "cards", "game", "play blackjack" ],
++		"keyphrases" : [],
+ 		"requiresexact": false
+ 	},
+ 		{	
+@@ -271,7 +271,7 @@
+ 	},
+ 	{	
+ 		"name": "intent_play_keepaway",
+-		"keyphrases": ["keepaway", "keep away", "play keepaway" ],
++		"keyphrases": ["keepaway", "keep away", "play keepaway", "game" ],
+ 		"requiresexact": false
+ 	}
+ ]

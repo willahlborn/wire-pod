@@ -1,0 +1,13 @@
+[Unit]
+Description=vector-search-proxy (wire-pod -> Claude with kid-safe web search)
+After=network-online.target
+Before=wire-pod.service
+
+[Service]
+WorkingDirectory=/opt/vector-proxy
+ExecStart=/opt/vector-proxy/venv/bin/uvicorn proxy:app --host 127.0.0.1 --port 8090
+Restart=on-failure
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target

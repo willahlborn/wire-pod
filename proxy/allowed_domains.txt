@@ -1,0 +1,20 @@
+# Sites Vector's web search may use. One host per line; subdomains are included.
+# Edit, then: systemctl restart vector-proxy (the list is read on every request, so a restart isn't strictly needed).
+wikipedia.org
+britannica.com
+kiddle.co
+dkfindout.com
+ducksters.com
+natgeokids.com
+kids.nationalgeographic.com
+pbskids.org
+timeforkids.com
+snexplores.org
+nasa.gov
+noaa.gov
+weather.gov
+usgs.gov
+nps.gov
+si.edu
+loc.gov
+amnh.org

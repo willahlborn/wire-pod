@@ -1,0 +1,24 @@
+diff --git a/chipper/pkg/wirepod/ttr/kgsim.go b/chipper/pkg/wirepod/ttr/kgsim.go
+index 585afa2..64405c1 100644
+--- a/chipper/pkg/wirepod/ttr/kgsim.go
++++ b/chipper/pkg/wirepod/ttr/kgsim.go
+@@ -180,7 +180,6 @@ func CreateAIReq(transcribedText, esn string, gpt3tryagain, isKG bool) openai.Ch
+ 		Model:               model,
+ 		MaxCompletionTokens: 2048,
+ 		Temperature:         1,
+-		TopP:                1,
+ 		FrequencyPenalty:    0,
+ 		PresencePenalty:     0,
+ 		Messages:            nChat,
+diff --git a/chipper/pkg/wirepod/ttr/kgsim_cmds.go b/chipper/pkg/wirepod/ttr/kgsim_cmds.go
+index 86241a7..72de360 100644
+--- a/chipper/pkg/wirepod/ttr/kgsim_cmds.go
++++ b/chipper/pkg/wirepod/ttr/kgsim_cmds.go
+@@ -488,7 +488,6 @@ func DoGetImage(msgs []openai.ChatCompletionMessage, param string, robot *vector
+ 	aireq := openai.ChatCompletionRequest{
+ 		MaxCompletionTokens: 2048,
+ 		Temperature:         1,
+-		TopP:                1,
+ 		FrequencyPenalty:    0,
+ 		PresencePenalty:     0,
+ 		Messages:            msgs,
