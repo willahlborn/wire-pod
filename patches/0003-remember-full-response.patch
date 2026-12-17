@@ -1,0 +1,28 @@
+diff --git a/chipper/pkg/wirepod/ttr/kgsim.go b/chipper/pkg/wirepod/ttr/kgsim.go
+index 64405c1..5bb0a1d 100644
+--- a/chipper/pkg/wirepod/ttr/kgsim.go
++++ b/chipper/pkg/wirepod/ttr/kgsim.go
+@@ -334,7 +334,8 @@ func StreamingKGSim(req interface{}, esn string, transcribedText string, isKG bo
+ 					},
+ 						openai.ChatCompletionMessage{
+ 							Role:    openai.ChatMessageRoleAssistant,
+-							Content: newStr,
++							// keep trailing commands (e.g. newVoiceRequest) in memory, or the model learns to drop them
++							Content: strings.TrimSpace(fullfullRespText),
+ 						},
+ 						esn)
+ 				}
+diff --git a/chipper/pkg/wirepod/ttr/kgsim_cmds.go b/chipper/pkg/wirepod/ttr/kgsim_cmds.go
+index 72de360..dd311a6 100644
+--- a/chipper/pkg/wirepod/ttr/kgsim_cmds.go
++++ b/chipper/pkg/wirepod/ttr/kgsim_cmds.go
+@@ -545,7 +545,8 @@ func DoGetImage(msgs []openai.ChatCompletionMessage, param string, robot *vector
+ 					Remember(msgs[len(msgs)-1],
+ 						openai.ChatCompletionMessage{
+ 							Role:    openai.ChatMessageRoleAssistant,
+-							Content: newStr,
++							// keep trailing commands (e.g. newVoiceRequest) in memory, or the model learns to drop them
++							Content: strings.TrimSpace(fullfullRespText),
+ 						},
+ 						robot.Cfg.SerialNo)
+ 				}
