@@ -100,3 +100,37 @@ resource "terraform_data" "install" {
     ]
   }
 }
+
+# Install / converge vector-search-proxy (wire-pod -> Claude with kid-safe web search).
+# Re-runs when the CT is replaced or any file in proxy/ changes. The installer is idempotent.
+resource "terraform_data" "vector_proxy" {
+  triggers_replace = [
+    proxmox_virtual_environment_container.wirepod.id,
+    sha256(join("", [for f in sort(fileset("${path.module}/proxy", "*")) : filesha256("${path.module}/proxy/${f}")])),
+  ]
+
+  depends_on = [terraform_data.install]
+
+  connection {
+    type  = "ssh"
+    host  = local.ip
+    user  = "root"
+    agent = true
+  }
+
+  provisioner "remote-exec" {
+    inline = ["rm -rf /tmp/vector-proxy && mkdir -p /tmp/vector-proxy"]
+  }
+
+  provisioner "file" {
+    source      = "${path.module}/proxy/"
+    destination = "/tmp/vector-proxy"
+  }
+
+  provisioner "remote-exec" {
+    inline = [
+      "chmod 0755 /tmp/vector-proxy/install-proxy.sh",
+      "cd /tmp/vector-proxy && ./install-proxy.sh",
+    ]
+  }
+}
